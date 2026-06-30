@@ -4,7 +4,7 @@
 
 Unity MCP Agent는 Unity Editor를 Codex, Claude Code, Antigravity 같은 로컬 AI 에이전트와 연결하는 MCP 서버입니다.
 
-Unity 안에서는 Editor HTTP 서버가 실행되고, AI 툴 쪽에서는 `bridge/index.js`가 stdio MCP 서버로 동작합니다. AI가 씬 계층 조회, 에셋 검색, 프리팹 배치, 머티리얼/조명/캐릭터/애니메이션 작업을 Unity Editor에 안전하게 요청할 수 있게 해줍니다.
+Unity 안에서는 Editor HTTP 서버가 실행되고, AI 툴 쪽에서는 `bridge/index.js`가 stdio MCP 서버로 동작합니다. AI가 씬 계층 조회, 에셋 검색, 프리팹 배치, 머티리얼/조명/오디오/캐릭터/애니메이션 작업을 Unity Editor에 안전하게 요청할 수 있게 해줍니다.
 
 현재 상태는 **개발자/팀 내부 사용을 위한 beta**입니다. 로컬에서 신뢰하는 AI 에이전트와 함께 쓰는 용도로 설계되어 있습니다.
 
@@ -146,9 +146,52 @@ Unity MCP 도구 목록을 확인하고 echo_test에 "hello unity"를 보내줘.
 - `modify_scene_object`: GameObject 생성/수정/삭제
 - `inspect_materials`, `apply_materials`: 머티리얼 조회/적용
 - `inspect_lights`, `upsert_light`: 조명 조회/생성/수정
+- `inspect_audio_assets`: AudioClip, AudioMixer, AudioMixerGroup 조회
+- `inspect_audio_sources`: 현재 씬의 AudioSource 조회
+- `upsert_audio_source`: 특정 GameObject에 AudioSource 추가/수정
+- `create_audio_emitter`: 특정 위치에 3D 사운드 emitter 생성/수정
+- `assign_background_music`: 씬 BGM AudioSource 생성/수정
 - `inspect_characters`, `place_character`: 캐릭터 후보 조회/배치
 - `inspect_animation_assets`, `create_animator_override`: 애니메이션 에셋 조회/Override Controller 생성
 - `echo_test`: 연결 확인용 테스트
+
+## 오디오 작업 예시
+
+먼저 에셋과 씬 상태를 조회합니다.
+
+```text
+Unity MCP로 AudioClip 에셋을 찾아보고, 현재 씬의 AudioSource 목록도 확인해줘.
+```
+
+배경음악은 먼저 계획만 확인합니다.
+
+```json
+{
+  "tool": "assign_background_music",
+  "arguments": {
+    "clipPath": "Assets/Audio/BGM/MainTheme.wav",
+    "volume": 0.5,
+    "dryRun": true
+  }
+}
+```
+
+3D 효과음은 위치와 거리 감쇠를 함께 지정합니다.
+
+```json
+{
+  "tool": "create_audio_emitter",
+  "arguments": {
+    "emitterName": "DoorHum_Audio",
+    "clipPath": "Assets/Audio/SFX/DoorHum.wav",
+    "positionJson": {"x": 2, "y": 1.5, "z": -4},
+    "spatialBlend": 1,
+    "minDistance": 1,
+    "maxDistance": 12,
+    "dryRun": true
+  }
+}
+```
 
 ## 안전한 사용법
 

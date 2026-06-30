@@ -4,7 +4,7 @@
 
 Unity MCP Agent connects the Unity Editor to local AI agents such as Codex, Claude Code, and Antigravity through MCP.
 
-Inside Unity, it runs an Editor HTTP server. On the AI client side, `bridge/index.js` runs as a stdio MCP server. This lets an AI agent inspect scenes, search assets, place prefabs, and work with materials, lights, characters, and animation assets through the Unity Editor.
+Inside Unity, it runs an Editor HTTP server. On the AI client side, `bridge/index.js` runs as a stdio MCP server. This lets an AI agent inspect scenes, search assets, place prefabs, and work with materials, lights, audio, characters, and animation assets through the Unity Editor.
 
 Current status: **beta for developer/team use**. It is intended for trusted local AI agents in local development environments.
 
@@ -144,9 +144,52 @@ If the connection works, the Unity MCP Agent Server window will show the client 
 - `modify_scene_object`: create, update, or delete GameObjects
 - `inspect_materials`, `apply_materials`: inspect and apply materials
 - `inspect_lights`, `upsert_light`: inspect, create, and update lights
+- `inspect_audio_assets`: inspect AudioClip, AudioMixer, and AudioMixerGroup assets
+- `inspect_audio_sources`: inspect AudioSources in the active scene
+- `upsert_audio_source`: add or update an AudioSource on a target GameObject
+- `create_audio_emitter`: create or update a 3D positional audio emitter
+- `assign_background_music`: create or update a scene BGM AudioSource
 - `inspect_characters`, `place_character`: inspect and place character prefabs/models
 - `inspect_animation_assets`, `create_animator_override`: inspect animation assets and create Animator Override Controllers
 - `echo_test`: connection test helper
+
+## Audio Examples
+
+Inspect assets and scene state first.
+
+```text
+Use Unity MCP to find AudioClip assets, then inspect the current scene AudioSources.
+```
+
+Plan background music before applying it.
+
+```json
+{
+  "tool": "assign_background_music",
+  "arguments": {
+    "clipPath": "Assets/Audio/BGM/MainTheme.wav",
+    "volume": 0.5,
+    "dryRun": true
+  }
+}
+```
+
+For 3D SFX, provide position and distance attenuation.
+
+```json
+{
+  "tool": "create_audio_emitter",
+  "arguments": {
+    "emitterName": "DoorHum_Audio",
+    "clipPath": "Assets/Audio/SFX/DoorHum.wav",
+    "positionJson": {"x": 2, "y": 1.5, "z": -4},
+    "spatialBlend": 1,
+    "minDistance": 1,
+    "maxDistance": 12,
+    "dryRun": true
+  }
+}
+```
 
 ## Safe Usage
 
