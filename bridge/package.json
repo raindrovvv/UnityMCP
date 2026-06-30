@@ -1,0 +1,15 @@
+{
+  "name": "unity-mcp-agent-bridge",
+  "version": "0.1.0",
+  "description": "Stdio MCP bridge for the Unity MCP Agent editor server.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

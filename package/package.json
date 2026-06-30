@@ -1,0 +1,20 @@
+{
+  "name": "com.unitymcp.agent",
+  "displayName": "Unity MCP Agent",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Unity Editor MCP agent server for local AI coding agents.",
+  "keywords": [
+    "unity",
+    "mcp",
+    "ai",
+    "editor",
+    "agent"
+  ],
+  "author": {
+    "name": "Unity MCP Agent Contributors"
+  },
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "command": "node",
+  "args": ["/path/to/UnityMCP/bridge/index.js"],
+  "env": {
+    "UNITY_MCP_PROJECT_ROOT": "/path/to/MyUnityProject",
+    "UNITY_MCP_CLIENT_NAME": "Antigravity"
+  }
+}
