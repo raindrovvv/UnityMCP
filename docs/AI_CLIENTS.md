@@ -58,5 +58,5 @@ Register a stdio MCP server:
 After Unity server is running, ask your AI client:
 
 ```text
-List Unity MCP tools, then call echo_test with message "hello unity".
+Call mcp_diagnose, then list Unity MCP tools, then call echo_test with message "hello unity".
 ```

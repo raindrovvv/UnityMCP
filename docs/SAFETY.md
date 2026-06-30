@@ -11,11 +11,14 @@ Unity MCP Agent is a local development tool. Treat connected AI agents as truste
 
 ## Recommended Workflow
 
-1. Inspect scene/assets first.
-2. Run mutating tools with `dryRun=true`.
-3. Review the returned plan.
-4. Re-run with `dryRun=false`.
-5. Save scenes only when the result is confirmed.
+1. Use `mcp_diagnose` when connection state is unclear.
+2. Inspect scene/assets first.
+3. Run mutating tools with `dryRun=true`.
+4. Review the returned plan.
+5. Re-run with `dryRun=false`.
+6. Save scenes only when the result is confirmed.
+
+See [Tool Safety Matrix](TOOLS.md) for per-tool risk levels.
 
 ## Not A Security Boundary
 

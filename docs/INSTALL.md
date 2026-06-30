@@ -1,6 +1,22 @@
 # Install Guide
 
-## Option A: Local Package Manager Path
+## Option A: Git URL
+
+You can install the package directly from GitHub:
+
+```text
+https://github.com/raindrovvv/UnityMCP.git?path=/package
+```
+
+In Unity Package Manager:
+
+```text
++ > Add package from git URL...
+```
+
+Paste the URL above.
+
+## Option B: Local Package Manager Path
 
 1. Open Unity Package Manager.
 2. Click `+`.
@@ -9,7 +25,7 @@
 
 This keeps the package outside your project and is the best option while iterating on the MCP package.
 
-## Option B: Copy Into A Project
+## Option C: Copy Into A Project
 
 Copy the `package/` folder into your Unity project, for example:
 
@@ -46,3 +62,13 @@ UNITY_MCP_PROJECT_ROOT="/path/to/MyUnityProject" node "/path/to/UnityMCP/bridge/
 ```
 
 The process should stay open and wait for MCP stdio JSON-RPC messages.
+
+## Verify From An AI Client
+
+After the Unity MCP server is running and your AI client is connected, ask:
+
+```text
+Call mcp_diagnose and summarize the Unity MCP setup status.
+```
+
+If this works, the bridge-to-Unity execute path is healthy.

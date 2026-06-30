@@ -31,6 +31,22 @@ UnityMCP/
 
 ### 1. Unity 패키지 설치
 
+Git URL로 바로 설치할 수 있습니다.
+
+```text
+https://github.com/raindrovvv/UnityMCP.git?path=/package
+```
+
+Unity에서 Package Manager를 열고:
+
+```text
+Window > Package Manager > + > Add package from git URL...
+```
+
+위 URL을 붙여 넣으면 됩니다.
+
+로컬에서 받은 폴더를 설치하려면:
+
 Unity에서 Package Manager를 열고:
 
 ```text
@@ -141,6 +157,7 @@ Unity MCP 도구 목록을 확인하고 echo_test에 "hello unity"를 보내줘.
 
 ## 주요 도구
 
+- `mcp_diagnose`: Unity MCP 연결/환경 진단
 - `get_scene_hierarchy`: 현재 씬 계층 조회
 - `search_assets`: 프로젝트 에셋 검색
 - `modify_scene_object`: GameObject 생성/수정/삭제
@@ -233,9 +250,11 @@ netsh http add urlacl url=http://127.0.0.1:24892/ user=%USERNAME%
 
 - [설치 가이드](docs/INSTALL.md)
 - [AI 클라이언트 설정](docs/AI_CLIENTS.md)
+- [도구 위험도 표](docs/TOOLS.md)
+- [작업 레시피](docs/RECIPES.md)
 - [Windows 가이드](docs/WINDOWS.md)
 - [안전 정책](docs/SAFETY.md)
 
 ## 라이선스
 
-아직 라이선스가 정해지지 않았습니다. 공개 배포 전 `LICENSE` 파일을 추가하는 것을 권장합니다.
+MIT License. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.

@@ -31,6 +31,22 @@ The dependency is declared in `package/package.json`, so Unity Package Manager s
 
 ### 1. Install the Unity package
 
+You can install directly from the Git URL:
+
+```text
+https://github.com/raindrovvv/UnityMCP.git?path=/package
+```
+
+In Unity, open Package Manager:
+
+```text
+Window > Package Manager > + > Add package from git URL...
+```
+
+Paste the URL above.
+
+To install from a local checkout:
+
 In Unity, open Package Manager:
 
 ```text
@@ -139,6 +155,7 @@ If the connection works, the Unity MCP Agent Server window will show the client 
 
 ## Main Tools
 
+- `mcp_diagnose`: diagnose Unity MCP connection and environment state
 - `get_scene_hierarchy`: inspect the active scene hierarchy
 - `search_assets`: search project assets
 - `modify_scene_object`: create, update, or delete GameObjects
@@ -231,9 +248,11 @@ If you changed the port, replace `24892` with your actual port.
 
 - [Install Guide](docs/INSTALL.md)
 - [AI Client Setup](docs/AI_CLIENTS.md)
+- [Tool Safety Matrix](docs/TOOLS.md)
+- [Recipes](docs/RECIPES.md)
 - [Windows Notes](docs/WINDOWS.md)
 - [Safety Notes](docs/SAFETY.md)
 
 ## License
 
-No license has been selected yet. Add a `LICENSE` file before public distribution.
+MIT License. See [LICENSE](LICENSE).
