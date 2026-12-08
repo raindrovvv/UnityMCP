@@ -1,0 +1,10 @@
+# Grok Build stdio MCP example for Unity MCP Agent.
+# Copy this block into ~/.grok/config.toml, or into the Unity project's .grok/config.toml.
+# Replace both absolute paths. Keep API keys and the Unity token out of this file.
+# The bridge reads Library/UnityMcpAgent/token.txt from UNITY_MCP_PROJECT_ROOT.
+# Setup notes: docs/AI_CLIENTS.md
+
+[mcp_servers.unity]
+command = "node"
+args = ["/absolute/path/to/UnityMCP/bridge/index.js"]
+env = { UNITY_MCP_PROJECT_ROOT = "/absolute/path/to/MyUnityProject", UNITY_MCP_CLIENT_NAME = "Grok" }
