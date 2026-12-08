@@ -2,7 +2,9 @@
 
 [한국어 README](README.md)
 
-Unity MCP Agent connects the Unity Editor to local AI agents such as Codex, Claude Code, and Antigravity through MCP.
+Unity MCP Agent connects the Unity Editor to local AI agents such as Grok Build, Codex, Claude Code, and Antigravity through MCP.
+
+**Works with Grok (xAI).** Grok Build launches `bridge/index.js` as a local stdio MCP server. This repository does not call the xAI API and does not use `XAI_API_KEY`.
 
 Inside Unity, it runs an Editor HTTP server. On the AI client side, `bridge/index.js` runs as a stdio MCP server. This lets an AI agent inspect scenes, search assets, place prefabs, and work with materials, lights, audio, characters, and animation assets through the Unity Editor.
 
@@ -15,7 +17,7 @@ UnityMCP/
   package/      Unity Editor package installed through Unity Package Manager
   bridge/       Node.js MCP stdio bridge used by AI clients
   docs/         install, Windows, safety, and AI client setup docs
-  examples/     Claude Code and Antigravity configuration examples
+  examples/     Grok Build, Claude Code, and Antigravity configuration examples
 ```
 
 ## Requirements
@@ -142,6 +144,36 @@ Register the stdio MCP server in your AI client:
   }
 }
 ```
+
+## Grok Build
+
+Grok Build keeps MCP servers in `~/.grok/config.toml`, or in a Unity project's `.grok/config.toml`. A copy-ready block is in [examples/grok.config.example.toml](examples/grok.config.example.toml). Use absolute paths, and have `node` on `PATH`.
+
+Register the bridge from a shell:
+
+```bash
+grok mcp add unity \
+  -e UNITY_MCP_PROJECT_ROOT=/absolute/path/to/MyUnityProject \
+  -e UNITY_MCP_CLIENT_NAME=Grok \
+  -- node /absolute/path/to/UnityMCP/bridge/index.js
+```
+
+That writes the user config. Add `--scope project` to write `.grok/config.toml` in the current directory instead. The same block by hand:
+
+```toml
+[mcp_servers.unity]
+command = "node"
+args = ["/absolute/path/to/UnityMCP/bridge/index.js"]
+env = { UNITY_MCP_PROJECT_ROOT = "/absolute/path/to/MyUnityProject", UNITY_MCP_CLIENT_NAME = "Grok" }
+```
+
+Leave the Unity token and any API key out of this file. The bridge reads `Library/UnityMcpAgent/token.txt` under `UNITY_MCP_PROJECT_ROOT`.
+
+The bridge answers MCP `initialize` with protocol version `2024-11-05` and exposes tools only. Mutating tools still default to `dryRun=true`. Ask Grok to preview with `dryRun=true` before applying a change. Grok truncates one MCP tool result at 20,000 bytes by default. Scene tools already default to compact JSON. When a hierarchy is cut off, raise `GROK_MAX_MCP_OUTPUT_BYTES` or set `[mcp] max_output_bytes` in `config.toml`.
+
+Another MCP client that is running Grok, such as Cursor, uses the same `node` command. In Cursor, use the Claude Code JSON shape and set `UNITY_MCP_CLIENT_NAME` to `Grok`.
+
+Full notes are in [AI Client Setup](docs/AI_CLIENTS.md).
 
 ## Connection Test
 

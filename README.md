@@ -2,7 +2,9 @@
 
 [English README](README.en.md)
 
-Unity MCP Agent는 Unity Editor를 Codex, Claude Code, Antigravity 같은 로컬 AI 에이전트와 연결하는 MCP 서버입니다.
+Unity MCP Agent는 Unity Editor를 Grok Build, Codex, Claude Code, Antigravity 같은 로컬 AI 에이전트와 연결하는 MCP 서버입니다.
+
+**Works with Grok (xAI).** Grok Build는 `bridge/index.js`를 로컬 stdio MCP 서버로 실행합니다. 이 저장소는 xAI API를 호출하지 않으며 `XAI_API_KEY`를 사용하지 않습니다.
 
 Unity 안에서는 Editor HTTP 서버가 실행되고, AI 툴 쪽에서는 `bridge/index.js`가 stdio MCP 서버로 동작합니다. AI가 씬 계층 조회, 에셋 검색, 프리팹 배치, 머티리얼/조명/오디오/캐릭터/애니메이션 작업을 Unity Editor에 안전하게 요청할 수 있게 해줍니다.
 
@@ -15,7 +17,7 @@ UnityMCP/
   package/      Unity Package Manager로 설치하는 Editor 패키지
   bridge/       AI 클라이언트가 실행하는 Node.js MCP stdio bridge
   docs/         설치, Windows, 안전 정책, AI 클라이언트 설정 문서
-  examples/     Claude Code, Antigravity 설정 예시
+  examples/     Grok Build, Claude Code, Antigravity 설정 예시
 ```
 
 ## 요구사항
@@ -144,6 +146,36 @@ Codex에서 MCP stdio 서버를 추가할 때:
   }
 }
 ```
+
+## Grok Build
+
+Grok Build의 MCP 서버 설정은 `~/.grok/config.toml`에 둡니다. Unity 프로젝트 안에서만 쓰려면 그 프로젝트의 `.grok/config.toml`에 둡니다. 그대로 복사할 블록은 [examples/grok.config.example.toml](examples/grok.config.example.toml)에 있습니다. 경로는 절대 경로로 쓰고, `node`가 `PATH`에 있어야 합니다.
+
+셸에서 등록합니다.
+
+```bash
+grok mcp add unity \
+  -e UNITY_MCP_PROJECT_ROOT=/absolute/path/to/MyUnityProject \
+  -e UNITY_MCP_CLIENT_NAME=Grok \
+  -- node /absolute/path/to/UnityMCP/bridge/index.js
+```
+
+위 명령은 사용자 설정에 기록합니다. 현재 디렉터리의 `.grok/config.toml`에 쓰려면 `--scope project`를 붙입니다. 같은 내용을 직접 넣을 때:
+
+```toml
+[mcp_servers.unity]
+command = "node"
+args = ["/absolute/path/to/UnityMCP/bridge/index.js"]
+env = { UNITY_MCP_PROJECT_ROOT = "/absolute/path/to/MyUnityProject", UNITY_MCP_CLIENT_NAME = "Grok" }
+```
+
+이 파일에 Unity 토큰이나 API 키를 넣지 않습니다. bridge는 `UNITY_MCP_PROJECT_ROOT` 아래의 `Library/UnityMcpAgent/token.txt`를 읽습니다.
+
+bridge는 MCP `initialize`에 프로토콜 버전 `2024-11-05`로 응답하고, 도구만 제공합니다. 변경 도구의 기본값은 여전히 `dryRun=true`입니다. 적용 전에 `dryRun=true`로 계획을 먼저 보게 하세요. Grok은 MCP 도구 결과 하나를 기본적으로 20,000바이트에서 자릅니다. 씬 도구는 이미 짧은 JSON을 기본으로 반환합니다. 계층이 잘리면 `GROK_MAX_MCP_OUTPUT_BYTES`를 올리거나 `config.toml`의 `[mcp] max_output_bytes`를 바꿉니다.
+
+Cursor처럼 Grok 모델을 쓰는 다른 MCP 클라이언트도 같은 `node` 명령을 등록합니다. Cursor에서는 Claude Code와 같은 JSON 형식에 `UNITY_MCP_CLIENT_NAME`을 `Grok`으로 둡니다.
+
+자세한 내용은 [AI 클라이언트 설정](docs/AI_CLIENTS.md)에 있습니다.
 
 ## 연결 테스트
 
